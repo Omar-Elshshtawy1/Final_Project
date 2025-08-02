@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/homeFragment"
-        android:name="recipeapp.ui.main.HomeFragment"
+        android:name="com.example.final_project.ui.main.HomeFragment"
         android:label="Home"
         tools:layout="@layout/fragment_home">
         <action
@@ -17,26 +17,26 @@
 
     <fragment
         android:id="@+id/detailsFragment"
-        android:name="recipeapp.ui.main.RecipeDetailFragment"
+        android:name="com.example.final_project.ui.main.DetailsFragment"
         android:label="Details"
         tools:layout="@layout/fragment_recipe_detail"/>
 
     <fragment
         android:id="@+id/favoritesFragment"
-        android:name="recipeapp.ui.main.FavoriteFragment"
+        android:name="com.example.final_project.ui.main.FavoriteFragment"
         android:label="Favorites"
         tools:layout="@layout/fragment_favorite"/>
 
 
     <fragment
         android:id="@+id/aboutFragment"
-        android:name="recipeapp.ui.main.AboutFragment"
+        android:name="com.example.final_project.ui.main.AboutFragment"
         android:label="About"
         tools:layout="@layout/fragment_about"/>
 
     <fragment
         android:id="@+id/searchFragment"
-        android:name="recipeapp.ui.main.SearchFragment"
+        android:name="com.example.final_project.ui.main.SearchFragment"
         android:label="Search"
         tools:layout="@layout/fragment_search">
         <action
