@@ -33,9 +33,9 @@ class SplashFragment : Fragment() {
         viewModel = ViewModelProvider(requireActivity())[AuthViewModel::class.java]
 
         lifecycleScope.launch {
-            delay(2000)
+            delay(3000)
             if (viewModel.isLoggedIn()) {
-                findNavController().navigate(R.id.action_splash_to_main_nav)
+                findNavController().navigate(R.id.action_splash_to_main)
             } else {
                 findNavController().navigate(R.id.action_splash_to_login)
             }

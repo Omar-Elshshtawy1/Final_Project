@@ -9,7 +9,7 @@ import com.example.final_project.dp.Recipe
 import com.example.final_project.repository.RecipeRepository
 import kotlinx.coroutines.launch
 
-class MainViewModel(private val repository: RecipeRepository) : ViewModel() {
+class RecipeViewModel(private val repository: RecipeRepository) : ViewModel() {
 
     val searchResults = MutableLiveData<List<Recipe>>()
 

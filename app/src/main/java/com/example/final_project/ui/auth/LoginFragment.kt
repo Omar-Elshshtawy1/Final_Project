@@ -1,5 +1,7 @@
 package com.example.final_project.ui.auth
 
+import android.content.res.ColorStateList
+import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -30,26 +32,37 @@ class LoginFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         viewModel = ViewModelProvider(requireActivity())[AuthViewModel::class.java]
 
-        binding.emailInput.doAfterTextChanged { checkFields() }
-        binding.passwordInput.doAfterTextChanged { checkFields() }
+
 
         binding.btnLogin.setOnClickListener {
             val email = binding.emailInput.text.toString()
             val password = binding.passwordInput.text.toString()
+            var isValid =true
 
-            if (viewModel.login(email, password)) {
-                findNavController().navigate(R.id.action_login_to_main_nav)
-            } else {
-                binding.tvStatus.text = "Login Failed. Please check your credentials."
+            if (email.isBlank()) {
+                binding.emailInput.setHintTextColor(Color.RED)
+                binding.emailInput.setHint("Please Enter your Email")
+                isValid = false
             }
+
+            if (password.isBlank()) {
+                binding.passwordInput.setHintTextColor(Color.RED)
+                binding.emailInput.setHint("Please Enter your Email")
+
+                isValid = false
+            }
+
+            if (isValid) {
+                findNavController().navigate(R.id.action_login_to_main_nav)
+            }
+        }
+
+        binding.toRegister.setOnClickListener {
+            findNavController().navigate(R.id.action_login_to_register)
         }
     }
 
-    private fun checkFields() {
-        val email = binding.emailInput.text.toString()
-        val password = binding.passwordInput.text.toString()
-        binding.btnLogin.isEnabled = email.isNotBlank() && password.isNotBlank()
-    }
+
 
     override fun onDestroyView() {
         super.onDestroyView()
