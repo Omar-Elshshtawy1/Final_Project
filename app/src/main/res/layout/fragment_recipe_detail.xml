@@ -5,7 +5,7 @@
     android:id="@+id/detail_scroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="recipeapp.ui.RecipeActivity">
+    tools:context=".MainActivity">
 
 
     <LinearLayout
@@ -23,7 +23,7 @@
             />
         <ImageView
             android:id="@+id/detail_image"
-            android:layout_width="200"
+            android:layout_width="200dp"
             android:layout_height="200dp"
             android:layout_gravity="center"
             android:scaleType="centerCrop"

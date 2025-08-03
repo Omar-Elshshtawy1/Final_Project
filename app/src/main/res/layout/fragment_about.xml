@@ -36,7 +36,7 @@
             android:id="@+id/app_description"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="This application helps users explore and view delicious recipes from around the world. Using the MealDB API, it fetches meal data including images, ingredients, and instructions. Users can view details and save their favorite meals."
+            android:text="This application helps users explore and view delicious recipes from around the world. Using the Themealdb. API, it fetches meal data including images, ingredients, and instructions. Users can view details and save their favorite meals."
             android:textSize="16sp"
             android:lineSpacingExtra="4dp"
             android:textAlignment="center" />
