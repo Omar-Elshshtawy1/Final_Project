@@ -74,6 +74,9 @@ class RegisterFragment : Fragment() {
 
             viewModel.register(username, email, password,confirmPassword)
         }
+        binding.tvToLogin.setOnClickListener {
+            findNavController().navigate(R.id.action_register_to_login)
+        }
     }
 
 

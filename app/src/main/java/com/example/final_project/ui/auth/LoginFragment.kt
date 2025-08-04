@@ -12,6 +12,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.example.final_project.R
 import com.example.final_project.databinding.FragmentLoginBinding
+import com.example.final_project.dp.SharedPreference
 import com.example.final_project.view_model.AuthViewModel
 
 class LoginFragment : Fragment() {
@@ -31,8 +32,7 @@ class LoginFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         viewModel = ViewModelProvider(requireActivity())[AuthViewModel::class.java]
-
-
+        val sharedPref= SharedPreference(view.context)
 
         binding.btnLogin.setOnClickListener {
             val email = binding.emailInput.text.toString()
@@ -47,13 +47,19 @@ class LoginFragment : Fragment() {
 
             if (password.isBlank()) {
                 binding.passwordInput.setHintTextColor(Color.RED)
-                binding.emailInput.setHint("Please Enter your Email")
+                binding.passwordInput.setHint("Please Enter your Password")
 
                 isValid = false
             }
 
             if (isValid) {
+                if(email == sharedPref.getEmail() && password==sharedPref.getPassword()){
                 findNavController().navigate(R.id.action_login_to_main_nav)
+                }else{
+
+                    binding.loginError.text="Enter a Valid Credentials"
+
+                }
             }
         }
 

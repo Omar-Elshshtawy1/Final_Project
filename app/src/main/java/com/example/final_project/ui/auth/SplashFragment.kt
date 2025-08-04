@@ -31,7 +31,6 @@ class SplashFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         viewModel = ViewModelProvider(requireActivity())[AuthViewModel::class.java]
-
         lifecycleScope.launch {
             delay(3000)
             if (viewModel.isLoggedIn()) {

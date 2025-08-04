@@ -6,9 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModelProvider
-import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.fragment.findNavController
-import androidx.navigation.ui.setupWithNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.final_project.R
 import com.example.final_project.dp.toFavorite
@@ -19,7 +17,6 @@ import com.example.final_project.dp.AppDatabase
 import com.example.final_project.repository.RecipeRepository
 import com.example.final_project.view_model.RecipeViewModel
 import com.example.final_project.view_model.RecipeViewModelFactory
-import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class HomeFragment : Fragment() {
 
