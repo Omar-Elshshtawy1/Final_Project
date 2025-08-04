@@ -24,15 +24,18 @@ data class FavoriteRecipes(
     val measure4: String?,
 )
 
+
+
+
+
 fun Recipe.toFavorite(): FavoriteRecipes {
     return FavoriteRecipes(
-
-        id = this.id ?: "",
-        name = this.name ?: "No Title",
-        image = this.imageUrl ?: "",
+        id = this.id ,
+        name = this.name,
         category = this.category,
         area = this.area,
         instructions = this.instructions,
+        image = this.imageUrl,
         tags = this.tags,
         video = this.youtubeLink,
         ingredient1 = this.ingredient1,

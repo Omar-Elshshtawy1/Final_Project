@@ -1,7 +1,10 @@
 package com.example.final_project.dp
 
 import com.google.gson.annotations.SerializedName
+import android.os.Parcelable
+import kotlinx.parcelize.Parcelize
 
+@Parcelize
 data class Recipe(
 
     @SerializedName("idMeal")
@@ -37,7 +40,7 @@ data class Recipe(
     @SerializedName("strMeasure2") val measure2: String?,
     @SerializedName("strMeasure3") val measure3: String?,
     @SerializedName("strMeasure4") val measure4: String?,
-) {
+) : Parcelable {
     fun getIngredientsList(): List<String> {
         val ingredients = listOf(
             ingredient1 to measure1,

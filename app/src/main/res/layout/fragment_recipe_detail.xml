@@ -5,28 +5,43 @@
     android:id="@+id/detail_scroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/app_background"
     tools:context=".MainActivity">
 
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        >
 
-        <androidx.appcompat.widget.Toolbar
-            android:id="@+id/custom_toolbar"
+        <androidx.appcompat.widget.Toolbar xmlns:android="http://schemas.android.com/apk/res/android"
+            android:id="@+id/login_toolbar"
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
+            android:layout_height="wrap_content"
             android:background="@color/orange"
-            app:title="Recipe Details"
+            android:elevation="4dp"
+            app:popupTheme="@style/OptionsMenuText"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+            <TextView
+                android:id="@+id/toolbar_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Home"
+                android:textSize="25sp"
+                android:textStyle="bold"
+                android:textColor="@android:color/white"
+                />
+        </androidx.appcompat.widget.Toolbar>
 
-            />
-        <ImageView
+        <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/detail_image"
             android:layout_width="200dp"
             android:layout_height="200dp"
+            android:layout_marginTop="25dp"
             android:layout_gravity="center"
             android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/roundedCornersImageView"
             android:src="@drawable/ic_launcher_background" />
 
         <TextView
@@ -34,40 +49,45 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Recipe Title"
-            android:textSize="22sp"
+            android:gravity="center"
+            android:textSize="25sp"
             android:textStyle="bold"
-            android:paddingTop="12dp" />
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="10dp"/>
 
 
 
         <TextView
-            android:id="@+id/ingredients_title"
+            android:id="@+id/ingredients"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
             android:text="Ingredients"
-            android:textStyle="bold"
+            android:textColor="@color/black"
             android:textSize="18sp"
-            android:paddingTop="16dp" />
+            android:padding="16dp" />
 
 
         <TextView
-            android:id="@+id/instructions_title"
+            android:id="@+id/instructions"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:text="Instructions"
-            android:textStyle="bold"
+            android:layout_marginTop="10dp"
+            android:textColor="@color/black"
             android:textSize="18sp"
-            android:paddingTop="16dp" />
+            android:padding="16dp" />
 
 
 
-        <Button
-            android:id="@+id/btn_watch_video"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+        <WebView
+            android:id="@+id/youtubeWebView"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
             android:layout_marginTop="16dp"
-            android:text="▶ Watch Video"
-            android:visibility="gone" />
+            android:visibility="gone"
+            tools:ignore="WebViewLayout" />
+
 
     </LinearLayout>
 </ScrollView>

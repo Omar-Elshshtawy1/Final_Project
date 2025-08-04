@@ -10,22 +10,40 @@
         android:name="com.example.final_project.ui.main.HomeFragment"
         android:label="Home"
         tools:layout="@layout/fragment_home">
+
+        <action
+            android:id="@+id/action_home_to_about_creator"
+            app:destination="@id/aboutFragment"/>
         <action
             android:id="@+id/action_home_to_details"
             app:destination="@id/detailsFragment"/>
+        <action
+            android:id="@+id/action_home_to_login"
+            app:destination="@id/auth_nav_graph"/>
+
     </fragment>
 
     <fragment
         android:id="@+id/detailsFragment"
         android:name="com.example.final_project.ui.main.DetailsFragment"
         android:label="Details"
-        tools:layout="@layout/fragment_recipe_detail"/>
+        tools:layout="@layout/fragment_recipe_detail">
+        <argument
+            android:name="recipe"
+            app:argType="com.example.final_project.dp.Recipe" />
+
+    </fragment>
 
     <fragment
         android:id="@+id/favoritesFragment"
         android:name="com.example.final_project.ui.main.FavoriteFragment"
         android:label="Favorites"
-        tools:layout="@layout/fragment_favorite"/>
+        tools:layout="@layout/fragment_favorite">
+
+        <action
+            android:id="@+id/action_favorite_to_details"
+            app:destination="@id/detailsFragment"/>
+    </fragment>
 
 
     <fragment

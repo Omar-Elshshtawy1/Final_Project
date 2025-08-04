@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.final_project.dp.FavoriteRecipes
 import com.example.final_project.dp.Recipe
 import com.example.final_project.repository.RecipeRepository
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
 class RecipeViewModel(private val repository: RecipeRepository) : ViewModel() {
@@ -33,7 +34,7 @@ class RecipeViewModel(private val repository: RecipeRepository) : ViewModel() {
     }
 
 
-    fun getSaveRecipes() = liveData {
-        emit(repository.getAllSavedRecipes())
+    fun getSavedRecipes(): Flow<List<FavoriteRecipes>> {
+        return repository.getAllSavedRecipes()
     }
 }
