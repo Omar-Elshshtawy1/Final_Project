@@ -1,5 +1,6 @@
 package com.example.final_project.ui.main
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.*
 import androidx.appcompat.app.AppCompatActivity
@@ -14,7 +15,9 @@ import com.example.final_project.adapter.RecipeAdapter
 import com.example.final_project.api.RetrofitClient
 import com.example.final_project.databinding.FragmentHomeBinding
 import com.example.final_project.dp.AppDatabase
+import com.example.final_project.dp.SharedPreference
 import com.example.final_project.repository.RecipeRepository
+import com.example.final_project.ui.auth.AuthActivity
 import com.example.final_project.view_model.RecipeViewModel
 import com.example.final_project.view_model.RecipeViewModelFactory
 
@@ -65,6 +68,7 @@ class HomeFragment : Fragment() {
             onLoveClick = { recipe ->
                 viewModel.saveFavoriteRecipe(recipe.toFavorite())
             }
+
         )
 
         binding.recipesMenu.layoutManager = LinearLayoutManager(requireContext())
@@ -108,7 +112,13 @@ class HomeFragment : Fragment() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             R.id.action_signout -> {
-                findNavController().navigate(R.id.action_home_to_login)
+              val sharedPref= SharedPreference(requireContext())
+                sharedPref.setLoggedIn(false)
+
+                val intent = Intent(requireContext(), AuthActivity::class.java)
+                startActivity(intent)
+                requireActivity().finish()
+
                 true
             }
             R.id.action_about -> {

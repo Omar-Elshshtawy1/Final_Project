@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/app_background"
-    tools:context=".MainActivity">
+    tools:context=".ui.main.DetailsFragment">
 
 
     <LinearLayout
@@ -27,7 +27,7 @@
                 android:id="@+id/toolbar_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Home"
+                android:text="Recipe Details"
                 android:textSize="25sp"
                 android:textStyle="bold"
                 android:textColor="@android:color/white"

@@ -8,34 +8,39 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.final_project.R
 import com.example.final_project.databinding.ItemRecipeCardBinding
+import com.example.final_project.dp.FavoriteRecipes
 import com.example.final_project.dp.Recipe
 
-class RecipeAdapter ( private val onItemClick: (Recipe) -> Unit,
-                      private val onLoveClick: (Recipe) -> Unit,
-): ListAdapter<Recipe, RecipeAdapter.RecipeViewHolder>(DIFF_CALLBACK) {
+class RecipeAdapter(
+    private val onItemClick: (Recipe) -> Unit,
+    private val onLoveClick: (Recipe) -> Unit,
+    private var favoriteIds: Set<String> = emptySet()
+) : ListAdapter<Recipe, RecipeAdapter.RecipeViewHolder>(DIFF_CALLBACK) {
 
-    inner class RecipeViewHolder(
-        private val binding: ItemRecipeCardBinding,
-        ) :
+    inner class RecipeViewHolder(val binding: ItemRecipeCardBinding) :
         RecyclerView.ViewHolder(binding.root) {
-
         fun bind(recipe: Recipe) {
             binding.recipeName.text = recipe.name
             binding.recipeCategory.text = recipe.category ?: "No Category"
             binding.recipeArea.text = recipe.area ?: "No Area"
 
-            binding.loveButton.setOnClickListener {
-                onLoveClick(recipe)
-                binding.loveButton.setImageResource(R.drawable.ic_heart_filled)
-            }
-
             Glide.with(binding.root.context)
                 .load(recipe.imageUrl)
                 .into(binding.recipeImage)
 
+            if (favoriteIds.contains(recipe.id)) {
+                binding.loveButton.setImageResource(R.drawable.ic_heart_filled)
+            } else {
+                binding.loveButton.setImageResource(R.drawable.outline_favorite_24)
+            }
 
             binding.root.setOnClickListener {
                 onItemClick(recipe)
+            }
+
+            binding.loveButton.setOnClickListener {
+                onLoveClick(recipe)
+                binding.loveButton.setImageResource(R.drawable.ic_heart_filled)
             }
         }
     }
@@ -46,7 +51,13 @@ class RecipeAdapter ( private val onItemClick: (Recipe) -> Unit,
     }
 
     override fun onBindViewHolder(holder: RecipeViewHolder, position: Int) {
-        holder.bind(getItem(position))
+        val recipe = getItem(position)
+        holder.bind(recipe)
+    }
+
+    fun updateFavorites(favorites: List<FavoriteRecipes>) {
+        favoriteIds = favorites.map { it.id }.toSet()
+        notifyDataSetChanged()
     }
 
     companion object {

@@ -17,9 +17,12 @@ class RecipeViewModel(private val repository: RecipeRepository) : ViewModel() {
     fun searchMeals(query: String) {
         viewModelScope.launch {
             val response = repository.searchMeals(query)
-            searchResults.value = response.meals ?: emptyList()
+            val allMeals = response.meals ?: emptyList()
+            val filteredMeals = allMeals.filter { it.name.startsWith(query, ignoreCase = true) }
+            searchResults.value = filteredMeals
         }
     }
+
 
     fun saveFavoriteRecipe(recipe: FavoriteRecipes) {
         viewModelScope.launch {

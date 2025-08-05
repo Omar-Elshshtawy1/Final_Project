@@ -19,25 +19,32 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
     fun register(username: String, email: String, password: String,confirmPassword: String) {
         if (username.isNotEmpty() && email.isNotEmpty() && password.isNotEmpty()) {
             prefs.saveUser(username, email,password,confirmPassword )
-            prefs.saveLoginState(true)
+            prefs.setLoggedIn(true)
             _registerStatus.value = true
         } else {
             _registerStatus.value = false
         }
     }
 
-    fun login(email: String, password: String): Boolean {
+    fun login(email: String, password: String) {
         val savedEmail = prefs.getEmail()
         val savedPassword = prefs.getPassword()
-        return email == savedEmail && password == savedPassword
+
+        if (email == savedEmail && password == savedPassword) {
+            prefs.setLoggedIn(true)
+            _loginStatus.value = true
+        } else {
+            _loginStatus.value = false
+        }
     }
+
 
     fun logout() {
         prefs.clearUser()
         _loginStatus.value = false
     }
 
-    fun isLoggedIn(): Boolean {
+    fun isLoggedIn() : Boolean{
         return prefs.isLoggedIn()
     }
 

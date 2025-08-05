@@ -7,12 +7,13 @@ class SharedPreference(context: Context) {
 
     private val prefs: SharedPreferences = context.getSharedPreferences("user_prefs", Context.MODE_PRIVATE)
 
-    fun saveLoginState(isLoggedIn: Boolean) {
-        prefs.edit().putBoolean("is_logged_in", isLoggedIn).apply()
-    }
 
-    fun isLoggedIn(): Boolean {
-        return prefs.getBoolean("is_logged_in", false)
+
+
+    fun isLoggedIn(): Boolean = prefs.getBoolean("logged_in", false)
+
+    fun setLoggedIn(value: Boolean) {
+        prefs.edit().putBoolean("logged_in", value).apply()
     }
 
     fun saveUser(name: String,email:String, password: String, confirmPassword: String) {

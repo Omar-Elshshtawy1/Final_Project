@@ -20,5 +20,6 @@ class AuthActivity : AppCompatActivity() {
         } else {
             setContentView(R.layout.activity_auth)
         }
+
     }
 }

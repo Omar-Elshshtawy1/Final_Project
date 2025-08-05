@@ -1,5 +1,6 @@
 package com.example.final_project.ui.auth
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -9,6 +10,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.final_project.R
+import com.example.final_project.RecipeActivity
 import com.example.final_project.databinding.FragmentSplashBinding
 import com.example.final_project.view_model.AuthViewModel
 import kotlinx.coroutines.delay
@@ -34,7 +36,9 @@ class SplashFragment : Fragment() {
         lifecycleScope.launch {
             delay(3000)
             if (viewModel.isLoggedIn()) {
-                findNavController().navigate(R.id.action_splash_to_main)
+                val intent = Intent(requireContext(), RecipeActivity::class.java)
+                startActivity(intent)
+                requireActivity().finish()
             } else {
                 findNavController().navigate(R.id.action_splash_to_login)
             }
